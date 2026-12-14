@@ -38,8 +38,12 @@ In order to do so, we first inserted the address of RBP at the beggining of the 
 msg: \x70\xe1\xff\xff\xff\x7f\x00\x00 # (0x7fffffffe170)
 ... 
 ```
+
+`0x7fffffffe170` is the address of $rbp in `display_entry` function. By changing it to `0x7fffffffe180` it will point to the start of the second buffer containing our payload. At the end of `display_entry` function, $rsp will be set at $rbp + 8, which is the start of the ROP-Gadget chain in our buffer (buffer: <rbp_addr>(8 chars)+<rop_chain>)
+
 From the previous attempt, we knew that the start of the msg buffer was at **offset 10** on the stack, so we could access it in printf with `%10`. With `%10$hn` we can write at the address stored by the message buffer. 
-Printf writes the number of character it as printed by now in the address pointed by the parameter. We can trick printf to write almost any number we want using the pattern `%<desired_number>x`. In our case, we needed to replace `0x7fffffffe170` by `0x7fffffffe180` so just writing `e180` at the end was enough. 
+Printf writes the number of character it as printed by now in the address pointed by the parameter. We can trick printf to write almost any number we want using the pattern `%<desired_number>x`. In our case, we needed to replace `0x7fffffffe170` by `0x7fffffffe180` so just writing `e180` at the end was enough.
+
 We now just needed to convert `e180` to decimal : `57728`.
 The final tag buffer:
 ```bash

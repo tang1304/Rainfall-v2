@@ -8,7 +8,7 @@ undefined8 read_header(int *param_1)
   lVar1 = *(long *)(in_FS_OFFSET + 0x28);
   printf("[SPRAWL] Header (hex): ");
   fflush(stdout);
-  iVar2 = FUN_00401120("%x %hx %hx",param_1,param_1 + 1,(long)param_1 + 6);
+  iVar2 = __isoc99_scanf("%x %hx %hx",param_1,param_1 + 1,(long)param_1 + 6);
   if (iVar2 == 3) {
     if (*param_1 == -0x21524111) {
       uVar3 = 0;

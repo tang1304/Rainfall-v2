@@ -29,7 +29,7 @@ void authenticate(void)
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
   printf("[3JANE] Access code: ");
-  FUN_00401180(stdout);
+  fflush(stdout);
   gets(local_98); # unprotected
     iVar1 = strncmp(local_98,"STRAYLIGHT_",0xb);
   if (iVar1 == 0) {
@@ -58,7 +58,7 @@ void log_request(void)
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
   printf("[3JANE] Request ID: ");
-  FUN_00401180(stdout);
+  fflush(stdout);
   fgets(local_58,0x40,stdin);
   sVar1 = strcspn(local_58,"\n");
   local_58[sVar1] = '\0';

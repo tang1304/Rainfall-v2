@@ -13,7 +13,7 @@ level05@rainfall:~$ checksec wintermute
     Stripped:   No
 ```
 
-Same protections as levl03/04.
+Same protections as level03/04.
 
 And as level03, there is an unprotected buffer overflow on a gets() call, in `run_query`
 The buffer is set to 96 bytes, and the overflow happens after 120 bytes.

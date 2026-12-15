@@ -75,11 +75,11 @@ static void __attribute__((noinline)) maintenance_exec(long code)
 }
 ```
 
-![alt text](ressources/maintenance_exec.png)
+![alt text](resources/maintenance_exec.png)
 
-So if we send the value `0xdeadbeefL` as first argument, we will get the shell with correct privileges. However, the code variable "local_20" is in the RDI, so we can't just send it as a string, we need to find a way to put it in the RDI register. 
+So if we send the value `0xdeadbeef` as first argument, we will get the shell with correct privileges. However, the code variable "local_20" is in the RDI, so we can't just send it as a string, we need to find a way to put it in the RDI register. 
 
-![alt text](ressources/local_20.png)
+![alt text](resources/local_20.png)
 
 The easiest way is to use ROPgadgets. Here, we want to find a gadget that will pop the value from the stack into the RDI register. We can use `ROPgadget` to find such a gadget.
 
@@ -91,9 +91,10 @@ level01@rainfall:~$ ROPgadget --binary ./ono | grep rdi
 
 No pop rdi gadget in the binary...
 
-In fact we can find gadgets in the libc, and the solution is the 2nd below.
+`In fact we can find gadgets in the libc as we saw in level03, and the solution is the 2nd below.`
 
 So we need to do the same thing, but through a "shellcode" (not shellcode actually cause we will not launch a shell) to put the `0xdeadbeef` value in RDI, and then call the `maintenance_exec` function.
+We can do this with this assembly code and then convert it to the shellcode with `objdump -d` :
 
 ```shell
 .section .text
@@ -104,7 +105,7 @@ _start:
     call   rax
 ```
 
-![alt text](ressources/shellcode.png)
+![alt text](resources/shellcode.png)
 
 After compiling and objdumping, here is the shellcode :
 
@@ -124,15 +125,14 @@ b*0x4013bd # just after read()
 0x7fffffffe240:	0x90	0x90	0x90	0x90	0x90	0x90	0x90	0x90
 (gdb) x/gx $rbp+8
 0x7fffffffe268:	0x00007fffffffe220 # retaddress
-
 ```
 
 Trying everything again without env, to explore in gdb, we get it:
 
-`env -i bash -c "(python3 injection.py; cat) | /home/level01/ono"`
+`(python3 injection.py; cat) | /home/level01/ono"`
 
 
-Simpler method with ROP chain that we used from level03 and above:
+Simpler method with ROP chain that we used from level03:
 
 ```python
 from pwn import *

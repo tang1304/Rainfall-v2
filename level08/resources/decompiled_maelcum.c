@@ -1,9 +1,3 @@
-void FUN_00401180(char *param_1,char **param_2,int param_3)
-{
-  strtoul(param_1,param_2,param_3);
-  return;
-}
-
 void print_routes(void)
 {
   long lVar1;
@@ -40,7 +34,7 @@ void relay_data(void)
   read(0,local_38,0x40);
   iVar1 = strncmp(local_38,"RELAY:",6);
   if (iVar1 == 0) {
-    uVar2 = FUN_00401180(auStack_32,0,10);
+    uVar2 = strtoul(auStack_32,0,10);
     if (uVar2 < 0x200) {
       printf("[MAELCUM] Ready for %u bytes: ",(ulong)uVar2);
       fflush(stdout);

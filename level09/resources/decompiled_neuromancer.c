@@ -1,9 +1,3 @@
-void FUN_00401130(char *param_1,char **param_2,int param_3)
-{
-  strtoul(param_1,param_2,param_3);
-  return;
-}
-
 void process_input(void)
 {
   int iVar1;
@@ -20,7 +14,7 @@ void process_input(void)
   gets(local_98);
   iVar1 = strncmp(local_98,"NODE:",5);
   if (iVar1 == 0) {
-    uVar2 = FUN_00401130(auStack_93,0,10);
+    uVar2 = strtoul(auStack_93,0,10);
     show_node(uVar2);
   }
   else {

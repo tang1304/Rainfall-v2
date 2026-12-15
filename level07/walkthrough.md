@@ -76,7 +76,7 @@ undefined8 read_header(int *param_1)
 ....
 ```
 
-We see that if there are 3 arguments read, and the param passed to read_header is equal to -0x21524111 ("0xdeadbeef"), then the function returns 0, otherwise it will return -1.
+We see that if there are 3 arguments read, and the param passed to read_header is equal to -0x21524111 (equivalent of "0xdeadbeef" in unsigned hex), then the function returns 0, otherwise it will return -1.
 
 ```shell
 level07@rainfall:~$ ./sprawl

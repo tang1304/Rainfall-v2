@@ -66,7 +66,6 @@ Our payload will be constructed as so:
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./zion')
 p = process('./zion')
 
 p.sendlineafter(b"[ZION] Data: ", b'\x00')

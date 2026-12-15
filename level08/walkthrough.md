@@ -43,7 +43,6 @@ There is one problem though, if we use `system` to execute /bin/sh, it will do t
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./maelcum')
 p = process('./maelcum')
 
 p.sendlineafter(b"[MAELCUM] Tag this relay (who's asking?): ", b'%17$p')

